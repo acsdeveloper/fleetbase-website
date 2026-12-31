@@ -1,7 +1,8 @@
-name: Dev Deployment via SSH
+name: Dev Deployment via SSM
 
 # Deploys the prototype/ folder to https://dev.fleetyes.com. nginx serves
 # /var/www/fleetyes-prototype, so pulling the repository alone does not update the site.
+# Uses SSM because the dev server does not accept SSH from GitHub runners.
 on:
   workflow_dispatch:
     inputs:
@@ -14,34 +15,69 @@ on:
           - new-website-prototype
           - dev
 
+permissions: {}
+
 concurrency:
   group: dev-deployment
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     if: contains(fromJSON('["new-website-prototype", "dev"]'), github.event.inputs.branch)
     environment:
       name: dev
     steps:
-      - name: Execute SSH Commands
-        uses: appleboy/ssh-action@v1.0.3
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
         with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USERNAME || 'ubuntu' }}
-          key: ${{ secrets.SSH_KEY }}
-          port: ${{ secrets.SSH_PORT || 22 }}
-          script: |
-            set -eu
-            cd /var/www/html/fleetbase-website
-            git fetch origin ${{ github.event.inputs.branch }}
-            echo "Deploying commit $(git rev-parse FETCH_HEAD)"
-            TMP_DIR=$(mktemp -d)
-            trap 'rm -rf "$TMP_DIR"' EXIT
-            mkdir "$TMP_DIR/site"
-            # Fails here, before the live files change, if the branch has no prototype/ folder
-            git archive -o "$TMP_DIR/site.tar" FETCH_HEAD:prototype
-            tar -xf "$TMP_DIR/site.tar" -C "$TMP_DIR/site"
-            test -s "$TMP_DIR/site/index.html"
-            sudo -n rsync -rlt --checksum --delete --delay-updates --itemize-changes --chown=root:root --chmod=D755,F644 "$TMP_DIR/site/" /var/www/fleetyes-prototype/
-            echo "Deploy succeeded."
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Deploy via SSM
+        env:
+          BRANCH: ${{ github.event.inputs.branch }}
+          INSTANCE_ID: ${{ secrets.SSM_INSTANCE_ID }}
+        run: |
+          set -euo pipefail
+
+          # SSM runs this script on the server as root
+          { echo "BRANCH='$BRANCH'"; cat <<'SCRIPT'; } > remote.sh
+          set -eu
+          REPO=/var/www/html/fleetbase-website
+          sudo -u ubuntu -H git -C "$REPO" fetch origin "$BRANCH"
+          echo "Deploying commit $(sudo -u ubuntu -H git -C "$REPO" rev-parse FETCH_HEAD)"
+          TMP_DIR=$(mktemp -d)
+          trap 'rm -rf "$TMP_DIR"' EXIT
+          mkdir "$TMP_DIR/site"
+          # Fails here, before the live files change, if the branch has no prototype/ folder
+          sudo -u ubuntu -H git -C "$REPO" archive FETCH_HEAD:prototype > "$TMP_DIR/site.tar"
+          tar -xf "$TMP_DIR/site.tar" -C "$TMP_DIR/site"
+          test -s "$TMP_DIR/site/index.html"
+          rsync -rlt --checksum --delete --delay-updates --itemize-changes \
+            --chown=root:root --chmod=D755,F644 "$TMP_DIR/site/" /var/www/fleetyes-prototype/
+          echo "Deploy succeeded."
+          SCRIPT
+
+          jq -Rs '{commands: [.]}' remote.sh > params.json
+          COMMAND_ID=$(aws ssm send-command \
+            --instance-ids "$INSTANCE_ID" \
+            --document-name "AWS-RunShellScript" \
+            --parameters file://params.json \
+            --comment "Deploy fleetbase-website $BRANCH to dev" \
+            --query "Command.CommandId" --output text)
+          echo "SSM Command ID: $COMMAND_ID"
+
+          # The status check below decides the result, so a failed wait must not hide the output
+          aws ssm wait command-executed \
+            --command-id "$COMMAND_ID" --instance-id "$INSTANCE_ID" || true
+
+          aws ssm get-command-invocation \
+            --command-id "$COMMAND_ID" --instance-id "$INSTANCE_ID" > result.json
+          jq -r '"=== stdout ===", .StandardOutputContent, "=== stderr ===", .StandardErrorContent' \
+            result.json
+
+          STATUS=$(jq -r .Status result.json)
+          echo "SSM status: $STATUS"
+          [ "$STATUS" = "Success" ]
