@@ -17,8 +17,8 @@ function toast(text) {
 
 const foot = document.getElementById('foot');
 if (foot) foot.innerHTML = `<div class="wrap">
-  <div><a class="brand" href="transport.html"><img src="img/logo.svg" alt="">FleetYes</a><address>Suite RA01, 195–197 Wood Street<br>London E17 3NU<br>United Kingdom</address><a href="mailto:sales@fleetyes.com">sales@fleetyes.com</a></div>
-  <nav aria-label="Platform"><b>Platform</b>${['Planning', 'Drivers', 'Compliance', 'Vehicles', 'Costs', 'Control'].map(a => `<a href="platform.html#${a.toLowerCase()}">${a}</a>`).join('')}</nav>
+  <div><a class="brand" href="/transport"><img src="img/logo.svg" alt="">FleetYes</a><address>Suite RA01, 195–197 Wood Street<br>London E17 3NU<br>United Kingdom</address><a href="mailto:sales@fleetyes.com">sales@fleetyes.com</a></div>
+  <nav aria-label="Platform"><b>Platform</b>${['Planning', 'Drivers', 'Compliance', 'Vehicles', 'Costs', 'Control'].map(a => `<a href="/platform#${a.toLowerCase()}">${a}</a>`).join('')}</nav>
   <nav aria-label="Customers"><b>Customers</b><a href="https://app.fleetyes.com/">Log in</a><a href="https://app.fleetyes.com/onboard">Create an account</a><a href="https://afp-dashboard.fleetyes.com/">Open the AFP portal</a></nav>
   <nav aria-label="Legal"><b>Legal</b><a href="https://fleetyes.com/privacy-policy">Privacy policy</a><a href="https://fleetyes.com/extension-privacy">Extension privacy</a><a href="https://fleetyes.com/terms-and-conditions">Terms and conditions</a></nav>
   <small>© 2026 FleetYes. All rights reserved.</small></div>`;

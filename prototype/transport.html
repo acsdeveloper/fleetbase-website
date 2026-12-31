@@ -7,7 +7,7 @@
 <title>FleetYes | Transport operations</title>
 <link rel="icon" href="img/logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,12 +22,12 @@
     <figure class="small"><img src="img/film-bridge.jpg" alt=""><svg viewBox="0 0 1192 834" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M300 58C520 40 670 160 680 390"/><circle cx="680" cy="390" r="11"/></svg></figure>
   </div>
   <header class="pills">
-    <a class="pill brand" href="transport.html"><img src="img/logo.svg" alt="">FleetYes</a>
+    <a class="pill brand" href="/transport"><img src="img/logo.svg" alt="">FleetYes</a>
     <nav class="pill" aria-label="Main">
-      <a class="wide" href="platform.html">Platform<i data-ico="chev"></i></a>
-      <a class="wide" href="index.html">Explore<i data-ico="chev"></i></a>
+      <a class="wide" href="/platform">Platform<i data-ico="chev"></i></a>
+      <a class="wide" href="/">Explore<i data-ico="chev"></i></a>
       <button class="lang" id="lang" popovertarget="langs"></button>
-      <a class="btn" href="index.html#contact">Request a demo</a>
+      <a class="btn" href="/#contact">Request a demo</a>
       <button class="ham" popovertarget="links" aria-label="Menu"><i data-ico="menu"></i></button>
     </nav>
   </header>
@@ -37,15 +37,15 @@
     <p>In an hour, the van charging by the river will be heading back empty. Right past your customer’s door.</p>
     <p>FleetYes tracks your fleet. Imagine it spotting that opportunity, negotiating a rate and turning those empty miles into profit.</p>
     <p class="say">So you can say yes. Again and again.</p>
-    <a class="btn teal" href="index.html">Explore the demos</a>
-    <a class="btn ghost" href="index.html#contact">Request a demo</a>
+    <a class="btn teal" href="/">Explore the demos</a>
+    <a class="btn ghost" href="/#contact">Request a demo</a>
   </section>
   <button class="motion" id="motion" aria-label="Pause background film"><i data-ico="pause"></i></button>
 </main>
 <div class="menu" id="langs" popover role="group" aria-label="Language"></div>
 <div class="menu" id="links" popover role="group" aria-label="Menu"></div>
-<script src="i18n.js?v=20"></script>
-<script src="site.js?v=20"></script>
+<script src="i18n.js?v=21"></script>
+<script src="site.js?v=21"></script>
 <script>
 const film=document.getElementById('film'),b=document.getElementById('motion'),scenes=[...film.querySelectorAll('.small')];
 b.onclick=()=>{const on=film.classList.toggle('move');b.innerHTML=ico(on?'pause':'play');b.setAttribute('aria-label',(on?'Pause':'Play')+' background film')};

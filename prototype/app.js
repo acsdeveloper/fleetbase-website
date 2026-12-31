@@ -80,7 +80,7 @@ const CHECK = [
   {cap: 'The planner sees the problem and decides what happens next.', html: desk(pane('Vehicle check · HGV-039', row('Problem', 'Rear left tyre', 'late') + row('Note', 'Cut in the side wall') + row('Photos', '2')) + pane('Decision', row('Vehicle', 'Held for repair', 'late') + row('Repair', 'Requested', 'good'), 'side'))},
 ];
 const STORIES = [SCENES, CHECK, MAIL, DOCS, AUTO];
-const EXPLORE = [['Explore the driver swap', '#fleet'], ['Explore walkaround checks', 'platform.html#vehicles'], ['Explore trip planning', 'platform.html#planning'], ['Explore document checks', 'platform.html#compliance'], ['Explore driver allocation', 'platform.html#planning']];
+const EXPLORE = [['Explore the driver swap', '#fleet'], ['Explore walkaround checks', '/platform#vehicles'], ['Explore trip planning', '/platform#planning'], ['Explore document checks', '/platform#compliance'], ['Explore driver allocation', '/platform#planning']];
 
 const UK = [[49.6, -11], [59.6, 6]], LEEDS = [[53.64, -1.95], [53.84, -1.38]];
 const demoMap = baseMap('demoMap', {dragging: false, scrollWheelZoom: false, doubleClickZoom: false, touchZoom: false, boxZoom: false, keyboard: false});
