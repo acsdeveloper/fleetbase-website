@@ -1,17 +1,26 @@
 name: Dev Deployment via SSH
 
+# Deploys the prototype/ folder to https://dev.fleetyes.com. nginx serves
+# /var/www/fleetyes-prototype, so pulling the repository alone does not update the site.
 on:
   workflow_dispatch:
     inputs:
       branch:
-        description: 'Branch to deploy'
+        description: 'Branch to deploy (must contain prototype/)'
         required: true
-        default: 'dev'
+        type: choice
+        default: 'new-website-prototype'
+        options:
+          - new-website-prototype
+          - dev
+
+concurrency:
+  group: dev-deployment
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    if: github.event.inputs.branch == 'dev'
+    if: contains(fromJSON('["new-website-prototype", "dev"]'), github.event.inputs.branch)
     environment:
       name: dev
     steps:
@@ -23,5 +32,16 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.SSH_PORT || 22 }}
           script: |
+            set -eu
             cd /var/www/html/fleetbase-website
-            git pull origin ${{ github.event.inputs.branch }}
+            git fetch origin ${{ github.event.inputs.branch }}
+            echo "Deploying commit $(git rev-parse FETCH_HEAD)"
+            TMP_DIR=$(mktemp -d)
+            trap 'rm -rf "$TMP_DIR"' EXIT
+            mkdir "$TMP_DIR/site"
+            # Fails here, before the live files change, if the branch has no prototype/ folder
+            git archive -o "$TMP_DIR/site.tar" FETCH_HEAD:prototype
+            tar -xf "$TMP_DIR/site.tar" -C "$TMP_DIR/site"
+            test -s "$TMP_DIR/site/index.html"
+            sudo -n rsync -rlt --checksum --delete --delay-updates --itemize-changes --chown=root:root --chmod=D755,F644 "$TMP_DIR/site/" /var/www/fleetyes-prototype/
+            echo "Deploy succeeded."
