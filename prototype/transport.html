@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FleetYes | Transport operations</title>
+<link rel="icon" href="img/logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=20">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="film">
+  <!-- Stills from the video: the film itself is lost. Wide screens show the bridge shot, phones cycle all five scenes. -->
+  <div class="scenes move" id="film">
+    <figure class="wide"><img src="img/hero-bridge.jpg?v=3" alt=""><svg viewBox="0 0 1811 894" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><path d="M230 40C620 20 1090 90 1150 372"/><circle cx="1150" cy="372" r="11"/></svg></figure>
+    <figure class="small on"><img src="img/film-station.jpg" alt=""></figure>
+    <figure class="small"><img src="img/film-van.jpg" alt=""><svg viewBox="0 0 1192 834" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M300 58C560 40 740 120 760 372"/><circle cx="760" cy="372" r="11"/></svg></figure>
+    <figure class="small"><img src="img/film-tractor.jpg" alt=""><svg viewBox="0 0 1192 834" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M300 58C480 40 640 110 650 330"/><circle cx="650" cy="330" r="11"/></svg></figure>
+    <figure class="small"><img src="img/film-coast.jpg" alt=""><svg viewBox="0 0 1192 834" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M300 58C430 50 520 140 530 330"/><circle cx="530" cy="330" r="11"/></svg></figure>
+    <figure class="small"><img src="img/film-bridge.jpg" alt=""><svg viewBox="0 0 1192 834" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M300 58C520 40 670 160 680 390"/><circle cx="680" cy="390" r="11"/></svg></figure>
+  </div>
+  <header class="pills">
+    <a class="pill brand" href="transport.html"><img src="img/logo.svg" alt="">FleetYes</a>
+    <nav class="pill" aria-label="Main">
+      <a class="wide" href="platform.html">Platform<i data-ico="chev"></i></a>
+      <a class="wide" href="index.html">Explore<i data-ico="chev"></i></a>
+      <button class="lang" id="lang" popovertarget="langs"></button>
+      <a class="btn" href="index.html#contact">Request a demo</a>
+      <button class="ham" popovertarget="links" aria-label="Menu"><i data-ico="menu"></i></button>
+    </nav>
+  </header>
+  <section class="box" id="main">
+    <h1>We are creating<br>the most capable<br><em>Agentic TMS</em> <br class="wide">in the world.</h1>
+    <p><strong>“Can you collect today?”</strong></p>
+    <p>In an hour, the van charging by the river will be heading back empty. Right past your customer’s door.</p>
+    <p>FleetYes tracks your fleet. Imagine it spotting that opportunity, negotiating a rate and turning those empty miles into profit.</p>
+    <p class="say">So you can say yes. Again and again.</p>
+    <a class="btn teal" href="index.html">Explore the demos</a>
+    <a class="btn ghost" href="index.html#contact">Request a demo</a>
+  </section>
+  <button class="motion" id="motion" aria-label="Pause background film"><i data-ico="pause"></i></button>
+</main>
+<div class="menu" id="langs" popover role="group" aria-label="Language"></div>
+<div class="menu" id="links" popover role="group" aria-label="Menu"></div>
+<script src="i18n.js?v=20"></script>
+<script src="site.js?v=20"></script>
+<script>
+const film=document.getElementById('film'),b=document.getElementById('motion'),scenes=[...film.querySelectorAll('.small')];
+b.onclick=()=>{const on=film.classList.toggle('move');b.innerHTML=ico(on?'pause':'play');b.setAttribute('aria-label',(on?'Pause':'Play')+' background film')};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)b.click();
+let i=0;setInterval(()=>{if(!film.classList.contains('move'))return;scenes[i].classList.remove('on');i=(i+1)%scenes.length;scenes[i].classList.add('on')},5000);
+</script>
+</body>
+</html>

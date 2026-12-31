@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Agentic TMS for UK and European hauliers | FleetYes</title>
+<link rel="icon" href="img/logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css?v=20">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="transport.html"><img src="img/logo.svg" alt="">FleetYes</a>
+  <nav aria-label="Main">
+    <a href="platform.html">Platform<i data-ico="chev"></i></a><a href="#demos">Workflows</a><a href="#fleet">Who it’s for</a><a href="#about">About FleetYes</a>
+    <a href="https://app.fleetyes.com/">Log in</a>
+    <button class="lang" id="lang" popovertarget="langs"></button><a class="btn" href="#contact">Request a demo</a><button class="ham" popovertarget="links" aria-label="Menu"><i data-ico="menu"></i></button>
+  </nav>
+</div></header>
+<main id="main">
+<section class="hero" id="demos"><div class="hero-in">
+  <div class="copy">
+    <p class="eyebrow">Orders, drivers, compliance and costs</p>
+    <h1>The Agentic TMS for UK and European hauliers</h1>
+    <p class="lead">Turn emailed orders into trips, allocate drivers and rescue late collections. Manage vehicle checks, training, expenses and proof of delivery in FleetYes.</p>
+    <a class="btn" href="#contact">Request a TMS demo</a>
+    <a class="link" id="explore" href="#fleet">Explore the driver swap</a>
+    <div class="aud"><span>Transport operators</span><span>Subcontract hauliers</span></div>
+  </div>
+  <div>
+    <div class="tabs5" role="tablist" aria-label="Demos" id="demoTabs"></div>
+    <div class="demo" id="demo">
+      <div class="screen" id="rescue"><div class="bezel">
+        <div id="demoMap"></div>
+        <div class="chip" id="chip"><img src="img/logo.svg" alt="">FleetYes <span>Agentic TMS</span></div>
+        <div id="scene"></div>
+      </div></div>
+      <div class="walk" id="walk" hidden>
+        <header><img src="img/logo.svg" alt="">FleetYes <span>Walkaround checks</span></header>
+        <div class="pic"><h2>When it comes to<br>safety - we assist the<br>human, not automate it</h2>
+        <ul><li>Customise separate tractor and trailer checklists.</li><li>Capture photos and notes offline.</li><li>Send the record to the planner when signal returns.</li></ul>
+        <button class="btn" id="watch">Watch the check</button></div>
+      </div>
+    </div>
+    <div class="play" id="play"><button id="pp" aria-label="Pause demo"></button><div class="bars" id="bars"></div><span id="count"></span></div>
+    <p class="cap" id="cap"></p>
+  </div>
+</div></section>
+
+<section class="fleet-sec" id="fleet"><div class="wrap fleet">
+  <div class="fh"><div><h2>Interactive fleet map</h2><span id="located"></span><span><i data-ico="clock"></i>14:20 UK time</span><p>Select an alert to see the trip and driver in this fictional UK fleet.</p></div><a href="platform.html#planning">Live fleet tracking</a></div>
+  <div class="stats" id="stats"></div>
+  <div class="legend"><span><b style="color:#08785c">●</b> No open issue</span><span><b style="color:#b8650f">▲</b> At risk</span><span><b style="color:#bd2436">◆</b> Urgent</span><span><b style="color:#64748b">■</b> Off duty or parked</span></div>
+  <div class="opts" id="opts"><strong>Compare cover options</strong></div>
+  <p class="why" id="why" hidden></p>
+  <div class="split">
+    <div class="mapbox"><div id="fleetMap"></div><button class="sm only" id="only" aria-pressed="false"><i data-ico="filter"></i>Show alerts only</button><div class="hint" id="hint">Numbered circles group nearby positions.</div></div>
+    <div class="panel"><div class="ptabs" role="tablist" aria-label="Fleet details" id="ptabs"></div><div class="pbody" id="pbody"></div></div>
+  </div>
+</div></section>
+
+<section class="plat"><div class="wrap">
+  <div class="hd"><h2>From a driver’s first<br>shift to your next audit</h2><a class="link" href="platform.html">Explore the full platform</a></div>
+  <div class="cols"><img src="img/film-van.jpg" alt="White electric van charging beside a river" loading="lazy"><img src="img/film-tractor.jpg" alt="Tractor unit outside a workshop" loading="lazy"><img src="img/film-coast.jpg" alt="Green van on a coast road" loading="lazy"></div>
+  <div class="areas"><a href="platform.html#planning"><h3>Planning</h3><p>Plan, dispatch and follow every trip in one place.</p></a><a href="platform.html#drivers"><h3>Drivers</h3><p>Everything a driver needs, on the phone.</p></a><a href="platform.html#compliance"><h3>Compliance</h3><p>Catch problems before the vehicle leaves.</p></a><a href="platform.html#vehicles"><h3>Vehicles</h3><p>Know the condition of every truck and trailer.</p></a><a href="platform.html#costs"><h3>Costs</h3><p>Link every cost to the trip behind it.</p></a><a href="platform.html#control"><h3>Control</h3><p>One view of the whole operation.</p></a></div>
+</div></section>
+<section class="why-us" id="about"><div class="wrap duo">
+  <div><h2>Why transport teams choose FleetYes</h2><p class="lead">From dispatch to proof of delivery, expenses and route tracking, your team works in one connected platform, built to solve these everyday problems.</p></div>
+  <dl><div><dt>Delivery delays</dt><dd>Blind spots and manual status checks lead to late deliveries and penalties.</dd></div><div><dt>Too much manual work</dt><dd>Spreadsheets, check-in calls and paperwork fill your team’s day.</dd></div><div><dt>Low fleet use</dt><dd>Inefficient routes and empty miles eat into your margin.</dd></div><div><dt>Lost expenses</dt><dd>Missing receipts, untracked fuel and unbilled costs slip through.</dd></div><div><dt>Compliance pressure</dt><dd>Paperwork and audit records have to be ready on time.</dd></div></dl>
+</div></section>
+
+<section class="afp" id="amazon"><div class="wrap">
+  <div><h2>Officially recognised Amazon AFP VAS provider</h2><p>Amazon Freight Partners manage freight workflows, delivery data and operational reporting in FleetYes.</p></div>
+  <div class="acts"><a class="btn light" href="https://afp-dashboard.fleetyes.com/">Open the AFP portal</a><a class="btn line" href="https://afp.fleetyes.com/onboard">Register as a freight partner</a></div>
+</div></section>
+
+<section class="quotes"><div class="wrap">
+  <h2>What our clients say</h2>
+  <div class="qs"><figure lang="en"><blockquote>“FleetYes has transformed how we manage logistics. Our delivery times are more reliable than ever, and customer satisfaction has skyrocketed!”</blockquote><figcaption><b>Hitesh Kanakia</b>MD, Sterling Freights</figcaption></figure><figure lang="en"><blockquote>“The real-time tracking feature is a game changer. Our team feels empowered, and our clients appreciate the transparency.”</blockquote><figcaption><b>Mark B</b>Logistics Director, Hema Holding</figcaption></figure><figure lang="en"><blockquote>“FleetYes helped us streamline our operations. I can now focus on growing my business instead of worrying about logistics.”</blockquote><figcaption><b>David P</b>CTO, TapTapMove</figcaption></figure></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap duo">
+  <div><h2>Request a demo</h2><p class="lead">Tell us about your transport operation and we’ll show you how FleetYes can help.</p><p><a href="mailto:sales@fleetyes.com">sales@fleetyes.com</a></p></div>
+  <form id="demoForm">
+    <label>First name<input name="first-name" autocomplete="given-name" required></label>
+    <label>Last name<input name="last-name" autocomplete="family-name" required></label>
+    <label class="full">Work email<input type="email" name="email" autocomplete="email" required></label>
+    <label class="full">Message<textarea name="message" rows="5" required></textarea></label>
+    <div class="full"><button class="btn">Send request</button></div>
+  </form>
+</div></section>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+<div class="menu" id="langs" popover role="group" aria-label="Language"></div>
+<div class="menu" id="links" popover role="group" aria-label="Menu"></div>
+<script src="i18n.js?v=20"></script>
+<script src="site.js?v=20"></script>
+<script src="app.js?v=20"></script>
+</body>
+</html>
